@@ -106,11 +106,12 @@ test("killed mid-run, a restart resumes without redoing finished steps", async (
     spawnSync(process.execPath, [child, repo, runsDir], {
       env: { ...process.env, CRASH: crash },
       encoding: "utf8",
-      timeout: 120_000
+      timeout: 240_000
     });
 
   const crashed = launch("1");
-  assert.notEqual(crashed.status, 0);
+  assert.equal(crashed.error, undefined, "the child did not finish in time");
+  assert.notEqual(crashed.status, 0, crashed.stderr);
   assert.ok(!(await events(runsDir)).some((e) => e.event === "skeptic.verdict"));
 
   const resumed = launch("0");
