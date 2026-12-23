@@ -3,9 +3,6 @@
 Prove It fixes one low-risk SonarQube issue overnight and checks the fix before calling it fixed.
 It is built on [Omega](https://github.com/future-agi/omega) (`@future-agi/omega-core`).
 
-**Status (2026-12-23): no issue has been fixed and verified on a real run yet.** The real attempts
-were short (the log spans about 11 minutes, from 14:41 to 14:52 UTC), not a 6-hour night shift.
-
 - Some early starts stopped at once because `SONAR_TOKEN` had not been saved in `.env`.
 - **Attempt 1:** the workflow finished, but SonarQube Cloud reported 0 issues because the rules the
   scout accepted were not active in its default profile. Fixed by also accepting safe S7773 cases.
