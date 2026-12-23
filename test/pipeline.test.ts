@@ -57,6 +57,12 @@ test("scout picks only low-risk issues outside tests", () => {
   assert.equal(pickIssue([bug, fixtureIssue])?.key, "FIXTURE-1");
 });
 
+test("scout takes S7773 only where the fix cannot change behaviour", () => {
+  const issue = { ...fixtureIssue, rule: "javascript:S7773" };
+  assert.ok(pickIssue([{ ...issue, message: "Prefer `Number.parseInt` over `parseInt`." }]));
+  assert.equal(pickIssue([{ ...issue, message: "Prefer `Number.isNaN` over `isNaN`." }]), undefined);
+});
+
 test("the fixer's environment never includes Sonar secrets", () => {
   const env = workerEnv({ PATH: "p", SONAR_TOKEN: "t", OTHER_SECRET: "s" }, ["SONAR_TOKEN"]);
   assert.deepEqual(env, { PATH: "p" });

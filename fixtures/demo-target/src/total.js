@@ -4,3 +4,7 @@ export function total(prices) {
   for (const price of prices) sum += price;
   return sum;
 }
+
+export function quantity(text) {
+  return parseInt(text, 10);
+}
