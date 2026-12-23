@@ -2,7 +2,9 @@ import type { Issue } from "./sonar.ts";
 
 /** Rules whose fix is local and does not change behaviour. */
 const LOW_RISK_RULES = new Set(
-  ["S1128", "S1481", "S1488"].flatMap((id) => [`javascript:${id}`, `typescript:${id}`])
+  ["javascript", "typescript"].flatMap((language) =>
+    ["S1128", "S1481", "S1488"].map((id) => `${language}:${id}`)
+  )
 );
 
 export function isTestFile(file: string): boolean {

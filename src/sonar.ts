@@ -16,7 +16,9 @@ export interface SonarConfig {
 }
 
 export function createSonarClient(config: SonarConfig) {
-  const base = config.hostUrl.replace(/\/+$/, "");
+  let end = config.hostUrl.length;
+  while (config.hostUrl[end - 1] === "/") end--;
+  const base = config.hostUrl.slice(0, end);
 
   async function get<T>(path: string, params: Record<string, string>): Promise<T> {
     const url = new URL(`${base}${path}`);
