@@ -62,12 +62,6 @@ is in `runs/night-shift.log`.
 Good to know: the tests run the fixed code on your machine without OS isolation. If the process is killed
 while the fixer is working, that step starts again. On Windows, stop any leftover `tirion` process first.
 
-## AI tools used
-
-- Tirion, on Claude Sonnet: wrote the code and tests.
-- The Claude app: planning, operating Tirion, this README and the demo video.
-- Kokoro: the AI voice in the demo video.
-
 ## License
 
 MIT
