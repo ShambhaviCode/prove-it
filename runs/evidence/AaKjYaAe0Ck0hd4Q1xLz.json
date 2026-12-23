@@ -1,0 +1,21 @@
+{
+  "verdict": "needs_you",
+  "issue": {
+    "key": "AaKjYaAe0Ck0hd4Q1xLz",
+    "rule": "javascript:S7773",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "file": "src/total.js",
+    "line": 9,
+    "message": "Prefer `Number.parseInt` over `parseInt`."
+  },
+  "branch": "prove-it/AaKjYaAe0Ck0hd4Q1xLz",
+  "checks": [
+    {
+      "check": "fixer produced a change",
+      "passed": false,
+      "detail": "Fixer failed: led: exit 1\ntool: shell, npm.cmd test\ntool: shell, npm.cmd test, failed: exit 1\ntool: read_slice\ntool: shell, node --test; git status --short\ntirion: incomplete after 2m 09s, 7 tool calls, 2 failed, 3 files, claude-sonnet-5-6, 129,219 input and 1,216 output tokens, session sess_21ba85142355d665\nwarning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `shell: npm.cmd test` still fails, continue it in the session with `tirion --resume sess_21ba85142355d665`"
+    }
+  ],
+  "judgedAt": "2026-12-23T14:52:53.905Z"
+}
