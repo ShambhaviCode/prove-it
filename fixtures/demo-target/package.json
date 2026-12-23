@@ -1,5 +1,8 @@
 {
   "name": "prove-it-demo-target",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
 }

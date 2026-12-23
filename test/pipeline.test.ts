@@ -83,6 +83,12 @@ test("report sections are ordered and escaped", () => {
   assert.ok(!html.includes("<script>"));
 });
 
+test("the demo project has a test script for the fixer to run", async () => {
+  const { repo } = await workspace();
+  const manifest = JSON.parse(await readFile(join(repo, "package.json"), "utf8"));
+  assert.equal(manifest.scripts?.test, "node --test");
+});
+
 test("a real fix is verified, and a second run changes nothing", async () => {
   const { repo, runsDir } = await workspace();
   const start = await git(repo, "rev-parse", "HEAD");
