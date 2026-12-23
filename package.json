@@ -1,0 +1,23 @@
+{
+  "name": "prove-it",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "start": "node src/main.ts"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.9.0",
+    "@sonar/scan": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}

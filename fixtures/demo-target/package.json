@@ -1,0 +1,5 @@
+{
+  "name": "prove-it-demo-target",
+  "private": true,
+  "type": "module"
+}
